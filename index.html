@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Grand Silk Hotel Toshkent — Markaziy Osiyodagi eng hashamatli mehmonxona. Xona bron qilish, xizmatlar va manzil."/>
+  <meta name="keywords" content="mehmonxona toshkent, hotel toshkent, xona bron, grand hotel, silk hotel, toshkent hotel"/>
+  <title>Grand Silk Hotel — Toshkent</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0e1628;
+      --navy2:  #162040;
+      --gold:   #b8964a;
+      --lgold:  #d4b06a;
+      --cream:  #faf7f2;
+      --sand:   #f0ead8;
+      --muted:  #7a7060;
+      --white:  #ffffff;
+      --border: #e8e0cc;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      background: rgba(14,22,40,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(184,150,74,0.2);
+    }
+    .nav-brand {
+      display: flex; flex-direction: column; line-height: 1;
+    }
+    .nb-top { font-size: 9px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; font-weight: 500; }
+    .nb-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--white); font-weight: 600; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 32px; }
+    .nav-links a { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.5); text-decoration: none; transition: color .2s; cursor: pointer; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: transparent; border: 1px solid var(--gold);
+      color: var(--gold); font-family: 'Jost', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      padding: 10px 24px; cursor: pointer; text-decoration: none;
+      transition: all .25s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; padding-top: 68px;
+      background: var(--navy);
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    /* Geometric pattern */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(184,150,74,0.02) 40px, rgba(184,150,74,0.02) 41px),
+        repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(184,150,74,0.02) 40px, rgba(184,150,74,0.02) 41px);
+      pointer-events: none;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 5vw 80px 7vw;
+      position: relative; z-index: 1;
+    }
+    .hero-year {
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 24px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .hero-year::before { content:''; width: 32px; height: 1px; background: var(--gold); }
+    .hero-h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(50px, 5.5vw, 86px);
+      color: var(--white); line-height: .95;
+      letter-spacing: -1px; margin-bottom: 28px;
+    }
+    .hero-h1 em { color: var(--gold); font-style: italic; display: block; }
+    .hero-p {
+      font-size: 15px; line-height: 1.8;
+      color: rgba(255,255,255,0.45);
+      max-width: 380px; margin-bottom: 48px;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-fill {
+      background: var(--gold); color: var(--navy);
+      font-family: 'Jost', sans-serif; font-size: 11px;
+      font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      padding: 16px 40px; text-decoration: none; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn-fill:hover { opacity: .85; }
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6);
+      font-family: 'Jost', sans-serif; font-size: 11px;
+      font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+      padding: 16px 40px; text-decoration: none; cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .hero-right {
+      display: grid; grid-template-rows: 1fr 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px; padding: 2px;
+    }
+    .hr-panel {
+      background: var(--navy2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 32px; gap: 10px; cursor: pointer;
+      transition: background .25s;
+      position: relative; overflow: hidden;
+    }
+    .hr-panel::before {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold); transform: scaleX(0); transition: transform .3s;
+    }
+    .hr-panel:hover { background: rgba(184,150,74,0.08); }
+    .hr-panel:hover::before { transform: scaleX(1); }
+    .hrp-num { font-family: 'Cormorant Garamond', serif; font-size: 44px; color: var(--gold); line-height: 1; font-weight: 600; }
+    .hrp-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+    /* ── BRON BAR ── */
+    .bron-bar {
+      background: var(--gold); padding: 20px 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .bron-bar-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--navy); }
+    .bron-contacts { display: flex; gap: 32px; flex-wrap: wrap; }
+    .bc-item { font-size: 13px; font-weight: 600; color: var(--navy); display: flex; align-items: center; gap: 8px; }
+
+    /* ── SECTION ── */
+    .sec { padding: 96px 7vw; }
+    .sec-label {
+      font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .sec-label::before { content:''; width:24px; height:1px; background:var(--gold); }
+    .sec-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 4.5vw, 62px);
+      line-height: 1.0; letter-spacing: -1px; margin-bottom: 20px;
+    }
+    .sec-sub { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 520px; }
+
+    /* ── XONALAR ── */
+    #xonalar { background: var(--white); }
+    .rooms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin-top: 56px; background: var(--border); border: 1px solid var(--border); }
+    .room-card {
+      background: var(--white); padding: 0; overflow: hidden;
+      transition: box-shadow .3s; cursor: pointer;
+    }
+    .room-card:hover { box-shadow: 0 16px 48px rgba(14,22,40,0.12); z-index: 1; position: relative; }
+    .room-img {
+      height: 200px; background: var(--sand);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px; position: relative; overflow: hidden;
+      transition: background .3s;
+    }
+    .room-card:hover .room-img { background: var(--navy); }
+    .room-badge {
+      position: absolute; top: 14px; left: 14px;
+      font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase;
+      padding: 5px 12px; background: var(--gold); color: var(--navy);
+    }
+    .room-body { padding: 24px 22px 28px; }
+    .room-type { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .room-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+    .room-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 18px; }
+    .room-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); }
+    .room-price { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--navy); }
+    .room-price span { font-size: 12px; color: var(--muted); font-family: 'Jost', sans-serif; font-weight: 400; }
+    .room-btn { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); cursor: pointer; font-weight: 600; }
+
+    /* ── XIZMATLAR ── */
+    #xizmatlar { background: var(--navy); }
+    #xizmatlar .sec-title { color: var(--white); }
+    #xizmatlar .sec-sub { color: rgba(255,255,255,0.4); }
+    .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 56px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.06); }
+    .svc-card {
+      background: var(--navy2); padding: 36px 28px;
+      transition: background .25s; cursor: default;
+      border-bottom: 2px solid transparent; transition: all .25s;
+    }
+    .svc-card:hover { background: rgba(184,150,74,0.07); border-bottom-color: var(--gold); }
+    .svc-icon { font-size: 32px; margin-bottom: 18px; display: block; }
+    .svc-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--white); margin-bottom: 10px; font-weight: 600; }
+    .svc-desc { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.65; }
+
+    /* ── HAQIMIZDA ── */
+    #haqimizda { background: var(--cream); }
+    .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); border: 1px solid var(--border); margin-bottom: 0; }
+    .an-item { background: var(--white); padding: 32px 28px; }
+    .an-num { font-family: 'Cormorant Garamond', serif; font-size: 52px; color: var(--gold); line-height: 1; font-weight: 600; }
+    .an-lbl { font-size: 11px; letter-spacing: 1px; color: var(--muted); margin-top: 6px; }
+    .about-text .sec-title { margin-top: 16px; }
+    .about-list { margin-top: 32px; display: flex; flex-direction: column; gap: 14px; }
+    .al-row { display: flex; gap: 14px; align-items: flex-start; }
+    .al-line { width: 1px; height: 100%; min-height: 20px; background: var(--gold); flex-shrink: 0; margin-top: 3px; }
+    .al-txt { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ── SHARHLAR ── */
+    #sharhlar { background: var(--sand); }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; }
+    .rev-card { background: var(--white); padding: 36px 30px; border: 1px solid var(--border); }
+    .rev-stars { color: var(--gold); font-size: 13px; letter-spacing: 3px; margin-bottom: 18px; }
+    .rev-quote { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; line-height: 1.55; color: var(--navy); margin-bottom: 22px; }
+    .rev-from { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); }
+    .rev-city { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    /* ── BRON ── */
+    #bron { background: var(--navy); }
+    .bron-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .bron-left .sec-title { color: var(--white); }
+    .bron-left .sec-sub { color: rgba(255,255,255,0.4); margin-bottom: 44px; }
+    .bron-contacts-list { display: flex; flex-direction: column; gap: 20px; }
+    .bcl-item { display: flex; gap: 16px; align-items: center; }
+    .bcl-icon { width: 44px; height: 44px; border: 1px solid rgba(184,150,74,0.3); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .bcl-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+    .bcl-val { font-size: 15px; font-weight: 500; color: var(--white); }
+    .bron-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(184,150,74,0.2);
+      padding: 48px 44px;
+    }
+    .bron-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--white); margin-bottom: 8px; font-weight: 600; }
+    .bron-card p { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 36px; line-height: 1.6; }
+    .bron-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 32px; }
+    .bron-opt { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); padding: 18px 16px; text-align: center; cursor: pointer; transition: all .2s; }
+    .bron-opt:hover, .bron-opt.active { background: rgba(184,150,74,0.12); border-color: var(--gold); }
+    .bo-icon { font-size: 24px; margin-bottom: 8px; }
+    .bo-name { font-size: 12px; font-weight: 600; color: var(--white); }
+    .bo-price { font-size: 11px; color: var(--gold); margin-top: 4px; }
+
+    /* ── MANZIL ── */
+    #manzil { background: var(--cream); }
+    .manzil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .manzil-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 36px; margin-bottom: 36px; }
+    .mi-row { display: flex; gap: 16px; margin-bottom: 24px; }
+    .mi-icon { width: 40px; height: 40px; background: var(--sand); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .mi-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+    .mi-val { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+    .map-box {
+      background: var(--sand); border: 1px solid var(--border);
+      height: 340px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+    }
+    .map-box span:first-child { font-size: 52px; }
+    .map-box span:last-child { font-size: 14px; color: var(--muted); letter-spacing: 1px; }
+
+    /* ── FOOTER ── */
+    footer { background: #080d18; padding: 48px 7vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    .f-brand { }
+    .f-brand .nb-top { font-size: 9px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+    .f-brand .nb-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--white); font-weight: 600; }
+    .f-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .f-links a { font-size: 12px; letter-spacing: 1px; color: rgba(255,255,255,0.3); text-decoration: none; cursor: pointer; transition: color .2s; text-transform: uppercase; }
+    .f-links a:hover { color: var(--gold); }
+    footer p { font-size: 11px; color: rgba(255,255,255,0.2); }
+    .wm { background: #04070f; padding: 12px 7vw; text-align: center; border-top: 1px solid rgba(255,255,255,0.04); }
+    .wm p { font-size: 11px; color: rgba(255,255,255,0.15); }
+    .wm a { color: rgba(184,150,74,0.5); text-decoration: none; }
+
+    /* ── ANIM ── */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+    .hero-left > * { animation: fadeUp .7s ease both; }
+    .hero-left > *:nth-child(2){ animation-delay:.1s }
+    .hero-left > *:nth-child(3){ animation-delay:.2s }
+    .hero-left > *:nth-child(4){ animation-delay:.3s }
+    .hero-left > *:nth-child(5){ animation-delay:.4s }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:1024px){
+      .hero{grid-template-columns:1fr}
+      .hero-right{display:none}
+      .rooms-grid{grid-template-columns:1fr 1fr}
+      .services-grid{grid-template-columns:1fr 1fr}
+      .about-layout,.bron-layout,.manzil-grid{grid-template-columns:1fr}
+      .rev-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:640px){
+      .nav-links{display:none}
+      .rooms-grid,.rev-grid{grid-template-columns:1fr}
+      .services-grid{grid-template-columns:1fr 1fr}
+      .bron-options{grid-template-columns:1fr 1fr}
+      footer{flex-direction:column;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <span class="nb-top">Luxury Stay</span>
+    <span class="nb-name">Grand Silk Hotel</span>
+  </div>
+  <div class="nav-links">
+    <a onclick="goto('xonalar')">Xonalar</a>
+    <a onclick="goto('xizmatlar')">Xizmatlar</a>
+    <a onclick="goto('haqimizda')">Haqimizda</a>
+    <a onclick="goto('manzil')">Manzil</a>
+  </div>
+  <a onclick="goto('bron')" class="nav-cta">Bron Qilish</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-year">Toshkent — 2015 yildan</div>
+    <h1 class="hero-h1">Hashamat<em>va tinchlik</em>uyg'unligi</h1>
+    <p class="hero-p">Toshkent markazidagi Grand Silk Hotel — nafaqat turar joy, balki unutilmas tajriba. Har bir xona — alohida olam.</p>
+    <div class="hero-btns">
+      <a onclick="goto('bron')" class="btn-fill">Xona Bron Qilish →</a>
+      <a onclick="goto('xonalar')" class="btn-ghost">Xonalarni Ko'rish</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hr-panel" onclick="goto('xonalar')">
+      <div class="hrp-num">120</div>
+      <div class="hrp-label">Xona turi</div>
+    </div>
+    <div class="hr-panel" onclick="goto('xizmatlar')">
+      <div class="hrp-num">24/7</div>
+      <div class="hrp-label">Xizmat</div>
+    </div>
+    <div class="hr-panel" onclick="goto('haqimizda')">
+      <div class="hrp-num">9+</div>
+      <div class="hrp-label">Yil tajriba</div>
+    </div>
+    <div class="hr-panel" onclick="goto('sharhlar')">
+      <div class="hrp-num">★4.9</div>
+      <div class="hrp-label">Reyting</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRON BAR -->
+<div class="bron-bar">
+  <div class="bron-bar-title">Bron uchun bog'laning</div>
+  <div class="bron-contacts">
+    <div class="bc-item">📞 +998 71 234 56 78</div>
+    <div class="bc-item">✈️ @grandsilkhotel</div>
+    <div class="bc-item">📍 Toshkent, Mirzo Ulug'bek</div>
+    <div class="bc-item">🕐 24 soat xizmat</div>
+  </div>
+</div>
+
+<!-- XONALAR -->
+<section class="sec" id="xonalar">
+  <div class="sec-label">Xonalar</div>
+  <h2 class="sec-title">Qulaylik va Hashamat</h2>
+  <p class="sec-sub">Har bir xona mehmonning dam olishi va ishi uchun barcha zaruriy qulayliklar bilan jihozlangan.</p>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <div class="room-img">🛏️<span class="room-badge">Mashhur</span></div>
+      <div class="room-body">
+        <div class="room-type">Standard</div>
+        <div class="room-name">Standart Xona</div>
+        <div class="room-desc">Shahar manzarasiga qaratilgan, king-size krovat, konditsioner va bepul wi-fi bilan.</div>
+        <div class="room-footer">
+          <div class="room-price">350 000 <span>so'm / kecha</span></div>
+          <a onclick="goto('bron')" class="room-btn">Bron →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img">🌆<span class="room-badge">Top Tanlov</span></div>
+      <div class="room-body">
+        <div class="room-type">Deluxe</div>
+        <div class="room-name">Deluxe Xona</div>
+        <div class="room-desc">Keng balkon, premium jihozlar, minibар va shaxsiy xizmatchi bilan.</div>
+        <div class="room-footer">
+          <div class="room-price">550 000 <span>so'm / kecha</span></div>
+          <a onclick="goto('bron')" class="room-btn">Bron →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img">👑</div>
+      <div class="room-body">
+        <div class="room-type">Suite</div>
+        <div class="room-name">Prezident Suite</div>
+        <div class="room-desc">2 xonali, alohida qabul xonasi, jacuzzi va panoramik shahar ko'rinishi.</div>
+        <div class="room-footer">
+          <div class="room-price">1 200 000 <span>so'm / kecha</span></div>
+          <a onclick="goto('bron')" class="room-btn">Bron →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img">💼</div>
+      <div class="room-body">
+        <div class="room-type">Business</div>
+        <div class="room-name">Biznes Xona</div>
+        <div class="room-desc">Ish stoli, tezkor internet, konferens-qo'ng'iroq imkoniyati va ertalabki nonushta.</div>
+        <div class="room-footer">
+          <div class="room-price">480 000 <span>so'm / kecha</span></div>
+          <a onclick="goto('bron')" class="room-btn">Bron →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img">🌿</div>
+      <div class="room-body">
+        <div class="room-type">Family</div>
+        <div class="room-name">Oilaviy Xona</div>
+        <div class="room-desc">2 yotoqxona, bolalar uchun alohida joy, xavfsizlik va qulay muhit.</div>
+        <div class="room-footer">
+          <div class="room-price">750 000 <span>so'm / kecha</span></div>
+          <a onclick="goto('bron')" class="room-btn">Bron →</a>
+        </div>
+      </div>
+    </div>
+    <div class="room-card">
+      <div class="room-img">🌙</div>
+      <div class="room-body">
+        <div class="room-type">Honeymoon</div>
+        <div class="room-name">To'yxona Suite</div>
+        <div class="room-desc">Yangi turmush qurganlar uchun maxsus bezatilgan, gul va champagne bilan.</div>
+        <div class="room-footer">
+          <div class="room-price">900 000 <span>so'm / kecha</span></div>
+          <a onclick="goto('bron')" class="room-btn">Bron →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- XIZMATLAR -->
+<section class="sec" id="xizmatlar">
+  <div class="sec-label">Xizmatlar</div>
+  <h2 class="sec-title" style="color:#fff">Hammasi bir joyda</h2>
+  <p class="sec-sub">Mehmonlarimizga eng yuqori darajadagi xizmat ko'rsatish — bizning asosiy maqsadimiz.</p>
+  <div class="services-grid">
+    <div class="svc-card"><span class="svc-icon">🍳</span><div class="svc-name">Restoran</div><div class="svc-desc">Milliy va xalqaro taomlar. Ertalabki nonushta bepul kiradi.</div></div>
+    <div class="svc-card"><span class="svc-icon">🧖</span><div class="svc-name">SPA & Spa</div><div class="svc-desc">Massaj, sauna, hammom va go'zallik xizmatlari.</div></div>
+    <div class="svc-card"><span class="svc-icon">🏊</span><div class="svc-name">Baseyn</div><div class="svc-desc">Ichki isitilgan baseyn — yil davomida ochiq.</div></div>
+    <div class="svc-card"><span class="svc-icon">🏋️</span><div class="svc-name">Fitnes Zal</div><div class="svc-desc">Zamonaviy jihozlangan sport zali, shaxsiy trener.</div></div>
+    <div class="svc-card"><span class="svc-icon">🚗</span><div class="svc-name">Transfer</div><div class="svc-desc">Aeroport va shahar bo'ylab premium avtomobil xizmati.</div></div>
+    <div class="svc-card"><span class="svc-icon">🎪</span><div class="svc-name">Konferens Zal</div><div class="svc-desc">200 kishilik zal — tadbirlar va biznes uchrashuvlar uchun.</div></div>
+    <div class="svc-card"><span class="svc-icon">🍷</span><div class="svc-name">Bar & Lounge</div><div class="svc-desc">Premium ichimliklar va dam olish uchun maxsus lounge.</div></div>
+    <div class="svc-card"><span class="svc-icon">🛎️</span><div class="svc-name">24/7 Xizmat</div><div class="svc-desc">Tungi xizmat, xona tozalash va har qanday so'rov.</div></div>
+  </div>
+</section>
+
+<!-- HAQIMIZDA -->
+<section class="sec" id="haqimizda">
+  <div class="about-layout">
+    <div>
+      <div class="about-nums">
+        <div class="an-item"><div class="an-num">9+</div><div class="an-lbl">Yil tajriba</div></div>
+        <div class="an-item"><div class="an-num">120</div><div class="an-lbl">Xona turi</div></div>
+        <div class="an-item"><div class="an-num">50K+</div><div class="an-lbl">Mamnun mehmon</div></div>
+        <div class="an-item"><div class="an-num">★4.9</div><div class="an-lbl">Reyting</div></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="sec-label">Biz Haqimizda</div>
+      <h2 class="sec-title">Toshkentning<br/>eng taniqli<br/>mehmonxonasi</h2>
+      <div class="about-list">
+        <div class="al-row"><div class="al-line"></div><div class="al-txt">2015 yildan buyon Toshkent markazida faoliyat yuritib kelmoqdamiz</div></div>
+        <div class="al-row"><div class="al-line"></div><div class="al-txt">Xalqaro mehmonxona standartlari asosida jihozlangan 120 ta xona</div></div>
+        <div class="al-row"><div class="al-line"></div><div class="al-txt">Tajribali va professional xizmat ko'rsatish jamoasi</div></div>
+        <div class="al-row"><div class="al-line"></div><div class="al-txt">Bir nechta xalqaro sertifikat va mukofotlar sohibi</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHARHLAR -->
+<section class="sec" id="sharhlar">
+  <div class="sec-label">Mehmonlar Fikri</div>
+  <h2 class="sec-title">Ular Nima Deydi</h2>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-quote">"Hayotimda yotgan eng qulay xona. Xizmat darajasi — dunyodagi eng yaxshi mehmonxonalar bilan barobar."</div>
+      <div class="rev-from">Bobur Rahimov</div><div class="rev-city">Toshkent, O'zbekiston</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-quote">"Biznes safar uchun kelgan edim — lekin bu yerning qulayligi meni yana qaytishga majbur qiladi!"</div>
+      <div class="rev-from">Ahmed Al-Rashid</div><div class="rev-city">Dubai, BAA</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-quote">"To'yimiz kechasi bu yerda o'tdik. Prezident Suite — unutilmas xotira. Rahmat Grand Silk!"</div>
+      <div class="rev-from">Zulfiya va Jasur</div><div class="rev-city">Toshkent, O'zbekiston</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRON -->
+<section class="sec" id="bron">
+  <div class="bron-layout">
+    <div class="bron-left">
+      <div class="sec-label">Bron Qilish</div>
+      <h2 class="sec-title" style="color:#fff">Xonangizni<br/>hozir band qiling</h2>
+      <p class="sec-sub">Bron qilish uchun telefon yoki Telegram orqali bog'laning. Tez javob beramiz.</p>
+      <div class="bron-contacts-list">
+        <div class="bcl-item"><div class="bcl-icon">📞</div><div><div class="bcl-label">Telefon</div><div class="bcl-val">+998 71 234 56 78</div></div></div>
+        <div class="bcl-item"><div class="bcl-icon">✈️</div><div><div class="bcl-label">Telegram</div><div class="bcl-val">@grandsilkhotel</div></div></div>
+        <div class="bcl-item"><div class="bcl-icon">📧</div><div><div class="bcl-label">Email</div><div class="bcl-val">info@grandsilk.uz</div></div></div>
+        <div class="bcl-item"><div class="bcl-icon">🕐</div><div><div class="bcl-label">Ish Vaqti</div><div class="bcl-val">24 soat, 7 kun</div></div></div>
+      </div>
+    </div>
+    <div class="bron-card">
+      <h3>Xona Tanlang</h3>
+      <p>Quyida xona turini tanlang va biz bilan bog'laning.</p>
+      <div class="bron-options">
+        <div class="bron-opt active" onclick="selectOpt(this)"><div class="bo-icon">🛏️</div><div class="bo-name">Standart</div><div class="bo-price">350 000 so'm</div></div>
+        <div class="bron-opt" onclick="selectOpt(this)"><div class="bo-icon">🌆</div><div class="bo-name">Deluxe</div><div class="bo-price">550 000 so'm</div></div>
+        <div class="bron-opt" onclick="selectOpt(this)"><div class="bo-icon">👑</div><div class="bo-name">Suite</div><div class="bo-price">1 200 000 so'm</div></div>
+        <div class="bron-opt" onclick="selectOpt(this)"><div class="bo-icon">💼</div><div class="bo-name">Biznes</div><div class="bo-price">480 000 so'm</div></div>
+      </div>
+      <a href="https://t.me/grandsilkhotel" target="_blank" class="btn-fill" style="display:block;text-align:center">✈️ Telegramda Bron Qilish</a>
+      <br/>
+      <a href="tel:+998712345678" class="btn-ghost" style="display:block;text-align:center">📞 Telefon Orqali</a>
+    </div>
+  </div>
+</section>
+
+<!-- MANZIL -->
+<section class="sec" id="manzil">
+  <div class="manzil-grid">
+    <div class="manzil-info">
+      <h3>Bizni Toping</h3>
+      <div class="mi-row"><div class="mi-icon">📍</div><div><div class="mi-label">Manzil</div><div class="mi-val">Toshkent sh., Mirzo Ulug'bek tumani,<br/>Amir Temur shoh ko'chasi 108</div></div></div>
+      <div class="mi-row"><div class="mi-icon">📞</div><div><div class="mi-label">Telefon</div><div class="mi-val">+998 71 234 56 78</div></div></div>
+      <div class="mi-row"><div class="mi-icon">🕐</div><div><div class="mi-label">Check-in / Check-out</div><div class="mi-val">Kirish: 14:00 — Chiqish: 12:00</div></div></div>
+      <div class="mi-row"><div class="mi-icon">🚇</div><div><div class="mi-label">Metro</div><div class="mi-val">Mirzo Ulug'bek metrostansiyasi — 5 daqiqa</div></div></div>
+    </div>
+    <div class="map-box">
+      <span>🗺️</span>
+      <span>Mirzo Ulug'bek, Toshkent</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="f-brand">
+    <div class="nb-top">Luxury Stay</div>
+    <div class="nb-name">Grand Silk Hotel</div>
+  </div>
+  <div class="f-links">
+    <a onclick="goto('xonalar')">Xonalar</a>
+    <a onclick="goto('xizmatlar')">Xizmatlar</a>
+    <a onclick="goto('sharhlar')">Sharhlar</a>
+    <a onclick="goto('bron')">Bron</a>
+    <a onclick="goto('manzil')">Manzil</a>
+  </div>
+  <p>© 2025 Grand Silk Hotel</p>
+</footer>
+<div class="wm"><p>Sayt <a href="https://t.me/hawebsolutions1">HA Web Solutions</a> tomonidan yaratilgan</p></div>
+
+<script>
+  function goto(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+  function selectOpt(el){ document.querySelectorAll('.bron-opt').forEach(o=>o.classList.remove('active')); el.classList.add('active'); }
+  const obs=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';} }); },{threshold:0.07});
+  document.querySelectorAll('.room-card,.svc-card,.rev-card,.an-item,.hr-panel').forEach(el=>{ el.style.opacity='0'; el.style.transform='translateY(16px)'; el.style.transition='opacity .5s ease,transform .5s ease'; obs.observe(el); });
+</script>
+</body>
+</html>
+
